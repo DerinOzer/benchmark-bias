@@ -3,18 +3,18 @@
 This repository supports the experiments described in our ARR 2025 May Cycle paper.
 
 ### Motivation
-Recent NLP-inspired models have achieved high accuracy on benchmark chemical synthesis datasets like USPTO-MIT, but these scores often do not reflect true generalization to real-world chemistry. This repository presents the code that helps us to reproduce all prediction and fine-tuning experiments in the paper.
+Recent NLP-inspired models have achieved high accuracy on benchmark chemical synthesis datasets like USPTO-MIT [1], but these scores often do not reflect true generalization to real-world chemistry. This repository presents the code that helps us to reproduce all prediction and fine-tuning experiments in the paper.
 
-**Important note:** This repository includes selected and slightly modified components from the original [Chemformer](https://github.com/MolecularAI/Chemformer) repository (Irwin et al., 2022). We adapted only the code relevant to our study on benchmark generalization. Full credit for the original model architecture and implementation belongs to the original authors.
+**Important note:** This repository includes selected and slightly modified components from the original [Chemformer](https://github.com/MolecularAI/Chemformer) repository [2]. We adapted only the code relevant to our study on benchmark generalization. Full credit for the original model architecture and implementation belongs to the original authors.
 
 ---
 
 ### Frequency-Driven Bias Experiments
 
-We use [Chemformer](https://github.com/MolecularAI/Chemformer), a state-of-the-art BART model, to probe the generalization capabilities of models trained on USPTO-based datasets and highlight limitations of this benchmark. We show that Chemformer’s predictive accuracy is strongly correlated with the frequency of reaction types in the USPTO-MIT training set. To reproduce this:
+We use [Chemformer](https://github.com/MolecularAI/Chemformer), a state-of-the-art BART [3] model, to probe the generalization capabilities of models trained on USPTO-based datasets and highlight limitations of this benchmark. We show that Chemformer’s predictive accuracy is strongly correlated with the frequency of reaction types in the USPTO-MIT training set. To reproduce this:
 
-- Execute `chemformer/molbart/run_predict.sh` from the root repository to run Chemformer (trained on USPTO) on our annotated Hartenfeller dataset.
-- Reaction types are assigned using [Rxn-INSIGHT](https://github.com/Kul-Lab/Rxn-INSIGHT) and mapped to USPTO frequencies using the code available in `annotate_reactions/annotate.py`.
+- Execute `chemformer/molbart/run_predict.sh` from the root repository to run Chemformer (trained on USPTO) on our annotated Hartenfeller [4] dataset.
+- Reaction types are assigned using [Rxn-INSIGHT](https://github.com/mrodobbe/Rxn-INSIGHT) [5] and mapped to USPTO frequencies using the code available in `annotate_reactions/annotate.py`.
 
 These results correspond to **Table 2** and **Section 3.2.3** in the paper.
 
@@ -71,3 +71,13 @@ See **Figure 3** and **Table 2/3** in the paper.
 
 ---
 
+### References
+[1] Jin, W., Coley, C., Barzilay, R., & Jaakkola, T. (2017). Predicting organic reaction outcomes with weisfeiler-lehman network. Advances in neural information processing systems, 30.
+
+[2] Irwin, R., Dimitriadis, S., He, J., & Bjerrum, E. J. (2022). Chemformer: A pre-trained transformer for computational chemistry. Machine Learning: Science and Technology, 3(1), 015022.
+
+[3] Lewis, M., Liu, Y., Goyal, N., Ghazvininejad, M., Mohamed, A., Levy, O., ... & Zettlemoyer, L. (2019). Bart: Denoising sequence-to-sequence pre-training for natural language generation, translation, and comprehension. arXiv preprint arXiv:1910.13461.
+
+[4] Hartenfeller, M., Eberle, M., Meier, P., et al. (2011). A collection of robust organic synthesis reactions for in silico molecule design. Journal of Chemical Information and Modeling, 51(12), 3093–3098.
+
+[5] Dobbelaere, M. R., Lengyel, I., Stevens, C. V., & Van Geem, K. M. (2024). Rxn-INSIGHT: Fast chemical reaction analysis using bond-electron matrices. Journal of Cheminformatics, 16(1), 37.
