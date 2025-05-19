@@ -24,7 +24,7 @@ def annotate_reactions(input_csv: str, output_csv: str):
             product_types.append(info['FG_PRODUCTS'])
 
         except Exception:
-            classes.append("enantiomers")
+            classes.append("enantiomers") # Rxn-INSIGHT can't handle enantiomers for the moment
             names.append("enantiomers")
             reactant_types.append("enantiomers")
             product_types.append("enantiomers")
